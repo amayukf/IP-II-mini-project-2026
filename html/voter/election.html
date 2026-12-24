@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Election Details — SecureVote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/variables.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/layout.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+</head>
+<body data-page="voter-election" data-portal="voter" data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- SHARED VOTER SIDEBAR (Phase 2: include '../../includes/voter_sidebar.php') -->
+    <aside class="sidebar" id="app-sidebar" aria-label="Voter navigation">
+      <div class="sidebar-head">
+        <a href="dashboard.html" class="logo">
+          <span class="logo-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+              <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+            </svg>
+          </span>
+          <span>SecureVote</span>
+        </a>
+        <button type="button" class="mobile-close" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="role-label">VOTER PORTAL</div>
+
+      <nav class="side-nav">
+        <a href="dashboard.html" data-nav="voter-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 9-8 9 8"></path>
+            <path d="M5 10v11h14V10M9 21v-7h6v7"></path>
+          </svg>
+          <span>Overview</span>
+        </a>
+        <a href="election.html" data-nav="voter-election">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 3h10v4H7z"></path>
+            <path d="M5 7h14v14H5z"></path>
+            <path d="m9 14 2 2 4-5"></path>
+          </svg>
+          <span>Elections</span>
+        </a>
+        <a href="verify.html" data-nav="voter-verify">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+            <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+          </svg>
+          <span>Verify my vote</span>
+        </a>
+        <a href="results.html" data-nav="voter-results">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h8l4 4v14H6z"></path>
+            <path d="M14 3v5h5M9 13h6M9 17h6"></path>
+          </svg>
+          <span>Results</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="avatar" data-user-initials>SV</div>
+        <div>
+          <strong data-user-name>Voter</strong>
+          <span data-user-sub>Student account</span>
+        </div>
+        <button type="button" class="logout-btn" data-logout-btn title="Log out" aria-label="Log out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 5H5v14h5M13 8l4 4-4 4M17 12H9"></path>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="main-area">
+      <!-- SHARED TOPBAR (Phase 2: include '../../includes/topbar.php') -->
+      <header class="topbar">
+        <button type="button" class="menu-button" id="sidebar-open-btn" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+        <div class="topbar-spacer"></div>
+        <button type="button" class="icon-button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-button" id="topbar-notify-btn" title="Notifications" aria-label="View notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 16-6v14L3 13z"></path>
+            <path d="m7 14 1 6h4l-1-7"></path>
+          </svg>
+        </button>
+        <div class="top-avatar" data-user-initials>SV</div>
+      </header>
+
+      <main id="main-content" class="page">
+        <a href="dashboard.html" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+          Back to elections
+        </a>
+
+        <!-- Election Selector Tabs -->
+        <div class="tabs" id="election-switcher-tabs" role="tablist" aria-label="Campus elections"></div>
+
+        <!-- Detail Hero -->
+        <section class="detail-hero" aria-labelledby="detail-title">
+          <div>
+            <span id="detail-badge"></span>
+            <h1 id="detail-title">No elections published yet</h1>
+            <p id="detail-description">Check back later when an election is available.</p>
+          </div>
+          <div class="card mini-countdown" id="detail-countdown-box">
+            <span id="detail-countdown-label">VOTING CLOSES IN</span>
+            <div class="countdown" id="detail-countdown">
+              <div><strong data-unit="days">00</strong><span>DAYS</span></div>
+              <div><strong data-unit="hours">00</strong><span>HRS</span></div>
+              <div><strong data-unit="minutes">00</strong><span>MIN</span></div>
+              <div><strong data-unit="seconds">00</strong><span>SEC</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="detail-layout">
+          <section aria-labelledby="positions-heading">
+            <div class="content-heading">
+              <div>
+                <h2 id="positions-heading">Positions on this ballot</h2>
+                <p>Choose one candidate for each position.</p>
+              </div>
+              <span id="positions-count-label">0 positions</span>
+            </div>
+            <div id="detail-positions-list"></div>
+          </section>
+
+          <aside aria-label="Election metadata">
+            <div class="card election-info">
+              <h3>Election information</h3>
+              <dl>
+                <div><dt>Voting period</dt><dd id="info-period">Not scheduled</dd></div>
+                <div><dt>Eligible voters</dt><dd id="info-eligible">0 students</dd></div>
+                <div><dt>Election type</dt><dd id="info-type">Not specified</dd></div>
+                <div><dt>Departments</dt><dd id="info-departments" class="dept-value">Not specified</dd></div>
+              </dl>
+              <div class="secure-note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+                  <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+                </svg>
+                <span><strong>Private and secure</strong>Your selections cannot be linked back to your identity.</span>
+              </div>
+            </div>
+
+            <a href="ballot.html" class="btn btn-primary full-width" id="detail-primary-cta">
+              Start voting
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </a>
+
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../scripts/data.js"></script>
+  <script src="../../scripts/ui.js"></script>
+  <script src="../../scripts/voter.js"></script>
+</body>
+</html>

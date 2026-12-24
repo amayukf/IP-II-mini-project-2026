@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify My Vote — SecureVote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/variables.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/layout.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+</head>
+<body data-page="voter-verify" data-portal="voter" data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- SHARED VOTER SIDEBAR (Phase 2: include '../../includes/voter_sidebar.php') -->
+    <aside class="sidebar" id="app-sidebar" aria-label="Voter navigation">
+      <div class="sidebar-head">
+        <a href="dashboard.html" class="logo">
+          <span class="logo-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+              <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+            </svg>
+          </span>
+          <span>SecureVote</span>
+        </a>
+        <button type="button" class="mobile-close" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="role-label">VOTER PORTAL</div>
+
+      <nav class="side-nav">
+        <a href="dashboard.html" data-nav="voter-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 9-8 9 8"></path>
+            <path d="M5 10v11h14V10M9 21v-7h6v7"></path>
+          </svg>
+          <span>Overview</span>
+        </a>
+        <a href="election.html" data-nav="voter-election">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 3h10v4H7z"></path>
+            <path d="M5 7h14v14H5z"></path>
+            <path d="m9 14 2 2 4-5"></path>
+          </svg>
+          <span>Elections</span>
+        </a>
+        <a href="verify.html" data-nav="voter-verify">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+            <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+          </svg>
+          <span>Verify my vote</span>
+        </a>
+        <a href="results.html" data-nav="voter-results">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h8l4 4v14H6z"></path>
+            <path d="M14 3v5h5M9 13h6M9 17h6"></path>
+          </svg>
+          <span>Results</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="avatar" data-user-initials>SV</div>
+        <div>
+          <strong data-user-name>Voter</strong>
+          <span data-user-sub>Student account</span>
+        </div>
+        <button type="button" class="logout-btn" data-logout-btn title="Log out" aria-label="Log out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 5H5v14h5M13 8l4 4-4 4M17 12H9"></path>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="main-area">
+      <!-- SHARED TOPBAR (Phase 2: include '../../includes/topbar.php') -->
+      <header class="topbar">
+        <button type="button" class="menu-button" id="sidebar-open-btn" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+        <div class="topbar-spacer"></div>
+        <button type="button" class="icon-button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-button" id="topbar-notify-btn" title="Notifications" aria-label="View notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 16-6v14L3 13z"></path>
+            <path d="m7 14 1 6h4l-1-7"></path>
+          </svg>
+        </button>
+        <div class="top-avatar" data-user-initials>SV</div>
+      </header>
+
+      <main id="main-content" class="page">
+        <div class="verify-page">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">VOTE VERIFICATION</span>
+              <h1>Verify your vote</h1>
+              <p>Enter the receipt code you received after voting to confirm your ballot is securely recorded.</p>
+            </div>
+          </div>
+
+          <div class="card verify-card">
+            <!-- Phase 2 PHP: add action="../../voter/verify_receipt.php" method="GET" -->
+            <form id="verify-form" name="verifyForm" action="#" method="GET" novalidate>
+              <div class="field">
+                <label for="receipt-code-input">Receipt code</label>
+                <div class="receipt-input">
+                  <input id="receipt-code-input" name="receiptCode" type="text" placeholder="Enter receipt code" autocomplete="off" required>
+                  <button type="submit" class="btn btn-primary">Verify code</button>
+                </div>
+                <small>Receipt codes are case-insensitive.</small>
+              </div>
+            </form>
+
+            <!-- Found Result -->
+            <div class="verified-result hidden" id="verify-success-box" role="status">
+              <div class="success-mark small" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 12 4 4L19 6"></path>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <span class="badge badge-approved">RECORDED</span>
+                <h2>Vote recorded</h2>
+                <p id="verify-success-details"></p>
+                <div class="verify-ledger-meta" id="verify-ledger-meta"></div>
+              </div>
+            </div>
+
+            <!-- Not Found Result -->
+            <div class="verified-result not-found hidden" id="verify-error-box" role="alert">
+              <div class="error-mark small" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 6 12 12M18 6 6 18"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="badge badge-rejected">NOT FOUND</span>
+                <h2>Code not found</h2>
+                <p id="verify-error-details">We could not find a recorded ballot matching that receipt code. Double-check the characters and try again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card verify-explain">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+              <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+            </svg>
+            <div>
+              <h3>What does verification mean?</h3>
+              <p>This confirms your encrypted ballot is present and will be included in the count. Your receipt cannot reveal who you voted for.</p>
+            </div>
+          </div>
+
+          <!-- Public Anonymous Receipt Ledger -->
+          <section class="card ledger-card" aria-labelledby="ledger-heading">
+            <div class="ledger-head">
+              <div>
+                <span class="eyebrow">PUBLIC AUDITABILITY</span>
+                <h2 id="ledger-heading">Anonymous Ballot Receipt Ledger</h2>
+              </div>
+              <span class="badge badge-approved" id="ledger-total-badge">0 receipts recorded</span>
+            </div>
+
+            <div class="table-tools mb-3">
+              <div class="search w-full">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-4-4"></path>
+                </svg>
+                <label for="ledger-search-input" class="sr-only">Search public receipt ledger</label>
+                <input id="ledger-search-input" name="ledgerSearch" type="search" placeholder="Search receipt code or election">
+              </div>
+            </div>
+
+            <div class="table-card">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Receipt code</th>
+                    <th>Election</th>
+                    <th>Recorded</th>
+                    <th>Status</th>
+                    <th class="text-right">Check</th>
+                  </tr>
+                </thead>
+                <tbody id="public-ledger-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../scripts/data.js"></script>
+  <script src="../../scripts/ui.js"></script>
+  <script src="../../scripts/voter.js"></script>
+</body>
+</html>

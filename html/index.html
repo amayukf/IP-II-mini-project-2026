@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVote — Online University Election System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/variables.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body data-page="landing" data-base="./">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Public Header -->
+  <header class="public-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+            <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+          </svg>
+        </span>
+        <span>SecureVote</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="voter/verify.html">Verify vote</a>
+        <a href="voter/results.html">Results</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+        <a href="auth/login.html" class="btn btn-ghost hide-mobile">Log in</a>
+        <a href="auth/register.html" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="badge badge-live" id="landing-voting-status">
+          <span class="live-dot" aria-hidden="true"></span>
+          NO ELECTIONS PUBLISHED
+        </span>
+        <h1>Your voice.<br>Securely counted.</h1>
+        <p>Vote in your university elections from anywhere. Private, verifiable, and built for your campus.</p>
+        <div class="hero-actions">
+          <a href="#current-elections" class="btn btn-primary" id="landing-vote-cta">
+            Check elections
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+          <a href="voter/verify.html" class="btn btn-secondary">Verify my vote</a>
+        </div>
+        <div class="trust-line">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path>
+          </svg>
+          <span>New voter accounts are active immediately after registration.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Campus Election Metrics Strip -->
+    <section class="metrics-strip" aria-label="Live election statistics">
+      <div class="metric-item">
+        <strong id="landing-metric-eligible">0</strong>
+        <span>Eligible AUWC students</span>
+      </div>
+      <div class="metric-item">
+        <strong id="landing-metric-votes">0</strong>
+        <span>Ballots securely recorded</span>
+      </div>
+      <div class="metric-item">
+        <strong id="landing-metric-turnout">0%</strong>
+        <span>Current campus turnout</span>
+      </div>
+      <div class="metric-item">
+        <strong id="landing-metric-receipts">0</strong>
+        <span>Receipts recorded</span>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section">
+      <div class="section-title">
+        <span>HOW IT WORKS</span>
+        <h2>Voting made straightforward</h2>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <span>01</span>
+          <h3>Sign in securely</h3>
+          <p>Sign in with your student ID or email and password.</p>
+        </article>
+        <article class="step">
+          <span>02</span>
+          <h3>Make your selections</h3>
+          <p>Review each candidate and choose one for every position.</p>
+        </article>
+        <article class="step">
+          <span>03</span>
+          <h3>Verify your vote</h3>
+          <p>Receive a private receipt code to confirm your vote was recorded.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Current Elections Section -->
+    <section class="section active-section" id="current-elections">
+      <div class="section-heading-row">
+        <div>
+          <span class="eyebrow">CURRENT ELECTIONS</span>
+          <h2>Make your choice count</h2>
+        </div>
+        <span class="badge badge-open" id="landing-active-count">No active elections</span>
+      </div>
+
+      <div class="landing-election">
+        <a href="voter/election.html" class="card card-clickable election-card" id="landing-election-card">
+          <div class="election-top">
+            <div class="election-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 3h10v4H7z"></path>
+                <path d="M5 7h14v14H5z"></path>
+                <path d="m9 14 2 2 4-5"></path>
+              </svg>
+            </div>
+            <span id="landing-election-badge">No elections</span>
+          </div>
+          <h3 id="landing-election-title">No elections published yet</h3>
+          <p id="landing-election-desc">Check back when an election is available.</p>
+          <div class="election-meta">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M16 3v4M8 3v4M3 10h18"></path>
+              </svg>
+              <span id="landing-election-period">No scheduled election</span>
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M17 11a4 4 0 0 1 0-8M22 20v-2a4 4 0 0 0-3-3.7"></path>
+              </svg>
+              <span id="landing-election-positions">0 positions</span>
+            </span>
+          </div>
+          <span class="card-link">
+            View election
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </span>
+        </a>
+
+        <div class="card countdown-card">
+          <span class="eyebrow">TIME REMAINING</span>
+          <h3>Polls close in</h3>
+          <div class="countdown" id="landing-countdown" aria-live="off">
+            <div><strong data-unit="days">00</strong><span>DAYS</span></div>
+            <div><strong data-unit="hours">00</strong><span>HRS</span></div>
+            <div><strong data-unit="minutes">00</strong><span>MIN</span></div>
+            <div><strong data-unit="seconds">00</strong><span>SEC</span></div>
+          </div>
+          <div class="divider"></div>
+          <p>No election is currently scheduled.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Public Footer -->
+  <footer class="site-footer">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+          <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+        </svg>
+      </span>
+      <span>SecureVote</span>
+    </a>
+    <span>© 2026 Ambo University Woliso Campus</span>
+    <div class="footer-links">
+      <a href="voter/verify.html">Vote verification</a>
+      <button type="button" id="open-policy-btn">Election policy</button>
+      <button type="button" id="open-help-btn">Help</button>
+    </div>
+  </footer>
+
+  <!-- Info Modal (Election Policy / Help) -->
+  <div class="modal-backdrop" id="landing-info-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="landing-modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="landing-modal-title">Election Policy</h2>
+          <p id="landing-modal-sub">Ambo University Woliso Campus Student Election Guidelines</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="landing-modal-body">
+        <p>Every registered student with an active AUWC ID may cast one ballot per open election. Ballot selections are separated from your student identity before storage.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-close-modal>Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../scripts/data.js"></script>
+  <script src="../scripts/ui.js"></script>
+  <script src="../scripts/landing.js"></script>
+</body>
+</html>

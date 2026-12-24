@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Election Results — SecureVote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/variables.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/layout.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+</head>
+<body data-page="voter-results" data-portal="voter" data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- SHARED VOTER SIDEBAR (Phase 2: include '../../includes/voter_sidebar.php') -->
+    <aside class="sidebar" id="app-sidebar" aria-label="Voter navigation">
+      <div class="sidebar-head">
+        <a href="dashboard.html" class="logo">
+          <span class="logo-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+              <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+            </svg>
+          </span>
+          <span>SecureVote</span>
+        </a>
+        <button type="button" class="mobile-close" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="role-label">VOTER PORTAL</div>
+
+      <nav class="side-nav">
+        <a href="dashboard.html" data-nav="voter-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 9-8 9 8"></path>
+            <path d="M5 10v11h14V10M9 21v-7h6v7"></path>
+          </svg>
+          <span>Overview</span>
+        </a>
+        <a href="election.html" data-nav="voter-election">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 3h10v4H7z"></path>
+            <path d="M5 7h14v14H5z"></path>
+            <path d="m9 14 2 2 4-5"></path>
+          </svg>
+          <span>Elections</span>
+        </a>
+        <a href="verify.html" data-nav="voter-verify">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+            <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+          </svg>
+          <span>Verify my vote</span>
+        </a>
+        <a href="results.html" data-nav="voter-results">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h8l4 4v14H6z"></path>
+            <path d="M14 3v5h5M9 13h6M9 17h6"></path>
+          </svg>
+          <span>Results</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="avatar" data-user-initials>SV</div>
+        <div>
+          <strong data-user-name>Voter</strong>
+          <span data-user-sub>Student account</span>
+        </div>
+        <button type="button" class="logout-btn" data-logout-btn title="Log out" aria-label="Log out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 5H5v14h5M13 8l4 4-4 4M17 12H9"></path>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="main-area">
+      <!-- SHARED TOPBAR (Phase 2: include '../../includes/topbar.php') -->
+      <header class="topbar">
+        <button type="button" class="menu-button" id="sidebar-open-btn" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+        <div class="topbar-spacer"></div>
+        <button type="button" class="icon-button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-button" id="topbar-notify-btn" title="Notifications" aria-label="View notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 16-6v14L3 13z"></path>
+            <path d="m7 14 1 6h4l-1-7"></path>
+          </svg>
+        </button>
+        <div class="top-avatar" data-user-initials>SV</div>
+      </header>
+
+      <main id="main-content" class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow" id="results-eyebrow">LIVE RESULTS</span>
+            <h1>Election results</h1>
+            <p id="results-subtitle">Results will appear after an election is created.</p>
+          </div>
+          <div class="row-actions no-print">
+            <span id="results-status-badge">No elections</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="print-results-btn">Print report</button>
+          </div>
+        </div>
+
+        <div class="table-tools no-print">
+          <div class="field select-field-wide">
+            <label for="results-election-select" class="sr-only">Select election</label>
+            <div class="select-wrap">
+              <select id="results-election-select" name="electionId"></select>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-banner hidden" id="results-certification-banner" role="status">
+          <div class="status-icon" id="cert-banner-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+              <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="eyebrow" id="cert-banner-eyebrow">CERTIFIED RESULT</span>
+            <h2 id="cert-banner-title">Official Winner</h2>
+            <p id="cert-banner-desc"></p>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="card">
+            <span>Votes cast</span>
+            <strong id="results-votes-cast">0</strong>
+            <small id="results-eligible">No voter data available</small>
+          </div>
+          <div class="card">
+            <span>Turnout</span>
+            <strong id="results-turnout-pct">0%</strong>
+            <small>No turnout data yet</small>
+          </div>
+          <div class="card">
+            <span>Voting closes</span>
+            <strong id="results-closes">—</strong>
+            <small id="results-closes-note">Not scheduled</small>
+          </div>
+        </div>
+
+        <div class="results-grid">
+          <!-- Bar Chart Card (Chart.js) -->
+          <section class="card bar-chart" aria-labelledby="standings-heading">
+            <div class="chart-head">
+              <div>
+                <span class="eyebrow" id="results-position-eyebrow">NO POSITIONS</span>
+                <h2 id="standings-heading">Current standings</h2>
+              </div>
+              <div class="field">
+                <label for="results-position-select" class="sr-only">Filter by position</label>
+                <div class="select-wrap">
+                  <select id="results-position-select" name="position"></select>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-canvas-wrap" id="results-bar-wrap">
+              <canvas id="results-bar-chart" aria-label="Candidate vote counts bar chart" role="img"></canvas>
+            </div>
+
+            <div class="result-breakdown" id="results-breakdown"></div>
+
+            <div class="empty-state hidden" id="results-embargo-panel">
+              <div class="empty-state-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path>
+                </svg>
+              </div>
+              <h3>Results embargoed until polls close</h3>
+              <p>Candidate tallies are hidden while voting is active so early leads do not bias voters. Overall turnout remains visible.</p>
+            </div>
+
+            <p class="chart-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 11v6M12 7h.01"></path>
+              </svg>
+              Results remain provisional until polls close.
+            </p>
+          </section>
+
+          <!-- Pie / Doughnut Turnout Card (Chart.js) -->
+          <section class="card donut-card" aria-labelledby="turnout-heading">
+            <span class="eyebrow">VOTER TURNOUT</span>
+            <h2 id="turnout-heading">Participation</h2>
+            <div class="pie-canvas-wrap hidden" id="results-pie-wrap">
+              <canvas id="results-pie-chart" aria-label="Voter turnout pie chart" role="img"></canvas>
+            </div>
+            <div class="empty-state" id="results-pie-empty"><p>No turnout data yet.</p></div>
+            <div class="donut-legend hidden" id="results-turnout-legend">
+              <span><i class="voted" aria-hidden="true"></i> Voted <strong id="legend-voted-count">0</strong></span>
+              <span><i aria-hidden="true"></i> Not yet voted <strong id="legend-not-voted-count">0</strong></span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Department Turnout Chart (Chart.js) -->
+        <section class="card dept-turnout-card" aria-labelledby="dept-turnout-heading">
+          <div class="chart-head chart-head-compact">
+            <div>
+              <span class="eyebrow">PARTICIPATION BY DEPARTMENT</span>
+              <h2 id="dept-turnout-heading">Departmental voter turnout</h2>
+            </div>
+            <span class="badge badge-open" id="department-count-badge">0 departments</span>
+          </div>
+          <p class="text-sm">Turnout will be shown when department-level election data is available.</p>
+          <div class="dept-canvas-wrap hidden" id="department-turnout-chart-wrap">
+            <canvas id="results-dept-chart" aria-label="Department turnout horizontal bar chart" role="img"></canvas>
+          </div>
+          <div class="empty-state" id="department-turnout-empty"><p>No department turnout data yet.</p></div>
+        </section>
+
+        <!-- Official Print Sign-off (visible only when printing) -->
+        <div class="print-signoff">
+          <div>
+            <strong>Office of Student Affairs</strong>
+            <p>Ambo University Woliso Campus · Returning Officer Signature: ______________________</p>
+          </div>
+          <div>
+            <strong>Student Election Committee</strong>
+            <p>Certified Date: ______________________ · Seal / Stamp</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../../scripts/data.js"></script>
+  <script src="../../scripts/ui.js"></script>
+  <script src="../../scripts/charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cast Ballot — SecureVote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/variables.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/layout.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+</head>
+<body data-page="voter-election" data-portal="voter" data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- SHARED VOTER SIDEBAR (Phase 2: include '../../includes/voter_sidebar.php') -->
+    <aside class="sidebar" id="app-sidebar" aria-label="Voter navigation">
+      <div class="sidebar-head">
+        <a href="dashboard.html" class="logo">
+          <span class="logo-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+              <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+            </svg>
+          </span>
+          <span>SecureVote</span>
+        </a>
+        <button type="button" class="mobile-close" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="role-label">VOTER PORTAL</div>
+
+      <nav class="side-nav">
+        <a href="dashboard.html" data-nav="voter-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 9-8 9 8"></path>
+            <path d="M5 10v11h14V10M9 21v-7h6v7"></path>
+          </svg>
+          <span>Overview</span>
+        </a>
+        <a href="election.html" data-nav="voter-election">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 3h10v4H7z"></path>
+            <path d="M5 7h14v14H5z"></path>
+            <path d="m9 14 2 2 4-5"></path>
+          </svg>
+          <span>Elections</span>
+        </a>
+        <a href="verify.html" data-nav="voter-verify">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+            <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+          </svg>
+          <span>Verify my vote</span>
+        </a>
+        <a href="results.html" data-nav="voter-results">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h8l4 4v14H6z"></path>
+            <path d="M14 3v5h5M9 13h6M9 17h6"></path>
+          </svg>
+          <span>Results</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="avatar" data-user-initials>SV</div>
+        <div>
+          <strong data-user-name>Voter</strong>
+          <span data-user-sub>Student account</span>
+        </div>
+        <button type="button" class="logout-btn" data-logout-btn title="Log out" aria-label="Log out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 5H5v14h5M13 8l4 4-4 4M17 12H9"></path>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="main-area">
+      <!-- SHARED TOPBAR (Phase 2: include '../../includes/topbar.php') -->
+      <header class="topbar">
+        <button type="button" class="menu-button" id="sidebar-open-btn" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+        <div class="topbar-spacer"></div>
+        <button type="button" class="icon-button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-button" id="topbar-notify-btn" title="Notifications" aria-label="View notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 16-6v14L3 13z"></path>
+            <path d="m7 14 1 6h4l-1-7"></path>
+          </svg>
+        </button>
+        <div class="top-avatar" data-user-initials>SV</div>
+      </header>
+
+      <main id="main-content" class="page">
+        <a href="election.html" class="back-link" id="ballot-back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+          Election details
+        </a>
+
+        <div class="ballot-header">
+          <div>
+            <span class="eyebrow" id="ballot-election-eyebrow">NO ELECTIONS AVAILABLE</span>
+            <h1>Your ballot</h1>
+            <p>Select one candidate for each position. You can review everything before submitting.</p>
+          </div>
+          <div class="progress-label">
+            <span id="ballot-step-text">Step 1 of 2: Select</span>
+            <div>
+              <i class="complete"></i>
+              <i id="ballot-step-2"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Already Voted Lock Banner -->
+        <div class="status-banner hidden" id="already-voted-banner" role="status">
+          <div class="status-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="eyebrow">ALREADY VOTED</span>
+            <h3>Your ballot has already been submitted</h3>
+            <p>Voting twice in the same position is blocked. View your receipt code or verify your vote.</p>
+          </div>
+          <a href="receipt.html" class="btn btn-primary">View receipt</a>
+        </div>
+
+        <!-- Phase 2 PHP: add action="../../voter/submit_ballot.php" method="POST" -->
+        <form id="ballot-form" name="ballotForm" action="#" method="POST">
+          <div class="ballot-layout">
+            <section class="ballot-sections" id="ballot-sections" aria-label="Ballot positions"></section>
+
+            <aside class="ballot-summary" aria-label="Ballot progress">
+              <div class="card">
+                <span class="eyebrow">BALLOT PROGRESS</span>
+                <strong id="ballot-progress-count">0 of 0</strong>
+                <p>positions completed</p>
+                <div class="progress-bar"><i id="ballot-progress-bar" class="progress-bar-fill"></i></div>
+                <ul id="ballot-checklist"></ul>
+                <button type="button" class="btn btn-primary full-width" id="open-review-btn" disabled>Review ballot</button>
+              </div>
+            </aside>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- Review Ballot Modal -->
+  <div class="modal-backdrop" id="review-ballot-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="review-modal-title">Review your ballot</h2>
+          <p>Confirm your choices below. Once submitted, your ballot cannot be changed.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="review-selections-list"></div>
+        <div class="privacy-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path>
+          </svg>
+          <div>
+            <strong>Your vote is private</strong>
+            <p>Your choices are encrypted and separated from your identity before being recorded.</p>
+          </div>
+        </div>
+        <label class="pledge-check" for="ballot-pledge-checkbox">
+          <input id="ballot-pledge-checkbox" type="checkbox">
+          <span>I confirm these selections represent my final ballot and understand I cannot vote twice.</span>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal>Back to ballot</button>
+        <button type="button" class="btn btn-primary" id="confirm-submit-ballot-btn" disabled>
+          Submit my vote
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m13 6 6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../scripts/data.js"></script>
+  <script src="../../scripts/ui.js"></script>
+  <script src="../../scripts/ballot.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+/* ==========================================================================
+   SecureVote Design System Variables
+   All colors, typography, spacing, radii, and dark-mode tokens live here.
+   ========================================================================== */
+
+:root {
+  /* Color Palette (Light Mode) */
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-subtle: #F7F6F3;
+  --surface-muted: #F1F1EF;
+  --border: #E5E3DD;
+  --border-strong: #C5C3BC;
+  --text: #1B1F23;
+  --muted: #5C6370; /* Darkened slightly from #6B7280 for > 5.5:1 AA contrast on #FAF9F6 */
+
+  /* Brand & Semantic Colors */
+  --primary: #0F5C4D;
+  --primary-hover: #0B4A3E;
+  --primary-tint: #E6F1EE;
+  --primary-tint-border: #CBDFDA;
+  --accent: #D9A441;
+  --success: #2E7D4F;
+  --success-bg: #EDF6F0;
+  --success-border: #CDE3D5;
+  --warning: #B7791F;
+  --warning-bg: #FAF2E5;
+  --live-text: #79601C;
+  --live-bg: #FAF1D7;
+  --danger: #B3402F;
+  --danger-bg: #FBF0EE;
+  --danger-border: #EAD1CB;
+
+  /* Focus & Overlays */
+  --focus-ring: rgba(15, 92, 77, 0.22);
+  --backdrop: rgba(27, 31, 35, 0.48);
+  --header-bg: rgba(250, 249, 246, 0.96);
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-hero: 56px;
+
+  /* Spacing Scale (4 / 8 / 12 / 16 / 24 / 32 / 48) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radius */
+  --radius: 8px;
+  --radius-sm: 4px;
+  --radius-full: 9999px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 248px;
+  --topbar-height: 64px;
+  --public-header-height: 72px;
+  --container-max: 1180px;
+  --page-max: 1220px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+}
+
+/* Dark Mode Theme Overrides */
+[data-theme="dark"] {
+  --bg: #121516;
+  --surface: #1A1E20;
+  --surface-subtle: #22272A;
+  --surface-muted: #2A3033;
+  --border: #2F363A;
+  --border-strong: #464F54;
+  --text: #F2F4F3;
+  --muted: #A1AAB2;
+
+  --primary: #2D9A82;
+  --primary-hover: #247D69;
+  --primary-tint: #17332D;
+  --primary-tint-border: #244D44;
+  --accent: #E2B354;
+  --success: #45A86E;
+  --success-bg: #183123;
+  --success-border: #264F37;
+  --warning: #E0A23B;
+  --warning-bg: #332714;
+  --live-text: #E9C46A;
+  --live-bg: #332A14;
+  --danger: #E06756;
+  --danger-bg: #361C18;
+  --danger-border: #5C2E27;
+
+  --focus-ring: rgba(45, 154, 130, 0.35);
+  --backdrop: rgba(0, 0, 0, 0.65);
+  --header-bg: rgba(18, 21, 22, 0.96);
+}

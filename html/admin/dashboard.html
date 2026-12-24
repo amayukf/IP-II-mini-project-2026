@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Overview — SecureVote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/variables.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/layout.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+</head>
+<body data-page="admin-dashboard" data-portal="admin" data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- SHARED ADMIN SIDEBAR (Phase 2: include '../../includes/admin_sidebar.php') -->
+    <aside class="sidebar" id="app-sidebar" aria-label="Admin navigation">
+      <div class="sidebar-head">
+        <a href="dashboard.html" class="logo">
+          <span class="logo-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+              <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+            </svg>
+          </span>
+          <span>SecureVote</span>
+        </a>
+        <button type="button" class="mobile-close" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="role-label">ADMIN PORTAL</div>
+
+      <nav class="side-nav">
+        <a href="dashboard.html" data-nav="admin-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 9-8 9 8"></path>
+            <path d="M5 10v11h14V10M9 21v-7h6v7"></path>
+          </svg>
+          <span>Overview</span>
+        </a>
+        <a href="elections.html" data-nav="admin-elections">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 10h18"></path>
+          </svg>
+          <span>Elections</span>
+        </a>
+        <a href="candidates.html" data-nav="admin-candidates">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M17 11a4 4 0 0 1 0-8M22 20v-2a4 4 0 0 0-3-3.7"></path>
+          </svg>
+          <span>Positions &amp; candidates</span>
+        </a>
+        <a href="announcements.html" data-nav="admin-announcements">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 16-6v14L3 13z"></path>
+            <path d="m7 14 1 6h4l-1-7"></path>
+          </svg>
+          <span>Announcements</span>
+        </a>
+        <a href="reports.html" data-nav="admin-reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h8l4 4v14H6z"></path>
+            <path d="M14 3v5h5M9 13h6M9 17h6"></path>
+          </svg>
+          <span>Reports &amp; audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="avatar" data-user-initials>AD</div>
+        <div>
+          <strong data-user-name>Administrator</strong>
+          <span data-user-sub>Election administrator</span>
+        </div>
+        <button type="button" class="logout-btn" data-logout-btn title="Log out" aria-label="Log out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 5H5v14h5M13 8l4 4-4 4M17 12H9"></path>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="main-area">
+      <!-- SHARED TOPBAR (Phase 2: include '../../includes/topbar.php') -->
+      <header class="topbar">
+        <button type="button" class="menu-button" id="sidebar-open-btn" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+        <div class="topbar-spacer"></div>
+        <button type="button" class="icon-button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-button" id="topbar-notify-btn" title="Notifications" aria-label="View notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 16-6v14L3 13z"></path>
+            <path d="m7 14 1 6h4l-1-7"></path>
+          </svg>
+        </button>
+        <div class="top-avatar" data-user-initials>AD</div>
+      </header>
+
+      <main id="main-content" class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">ELECTION ADMINISTRATION</span>
+            <h1>Overview</h1>
+            <p>Monitor voting activity and manage campus elections.</p>
+          </div>
+          <div class="row-actions">
+            <a href="elections.html" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              Create election
+            </a>
+          </div>
+        </div>
+
+        <!-- Admin KPI Stats -->
+        <div class="admin-stats" id="admin-stats-grid">
+          <div class="card admin-stat">
+            <div class="stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <span>Voter accounts</span>
+            <strong id="stat-total-voters">—</strong>
+            <small id="stat-pending-note">Managed in the database</small>
+          </div>
+
+          <div class="card admin-stat">
+            <div class="stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 3h10v4H7z"></path>
+                <path d="M5 7h14v14H5z"></path>
+                <path d="m9 14 2 2 4-5"></path>
+              </svg>
+            </div>
+            <span>Votes cast</span>
+            <strong id="stat-votes-cast">0</strong>
+            <small>No ballots recorded</small>
+          </div>
+
+          <div class="card admin-stat">
+            <div class="stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 3h8l4 4v14H6z"></path>
+                <path d="M14 3v5h5M9 13h6M9 17h6"></path>
+              </svg>
+            </div>
+            <span>Turnout</span>
+            <strong id="stat-turnout">0%</strong>
+            <small>No turnout data yet</small>
+          </div>
+
+          <div class="card admin-stat">
+            <div class="stat-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M16 3v4M8 3v4M3 10h18"></path>
+              </svg>
+            </div>
+            <span>Active elections</span>
+            <strong id="stat-active-elections">0</strong>
+            <small>No elections scheduled</small>
+          </div>
+        </div>
+
+        <!-- Activity Chart & Needs Attention -->
+        <div class="admin-grid">
+          <section class="card activity-chart" aria-labelledby="activity-heading">
+            <div class="content-heading">
+              <div>
+                <h2 id="activity-heading">Voting activity</h2>
+                <p>Votes cast over the last 7 days</p>
+              </div>
+              <span class="badge badge-open">Last 7 days</span>
+            </div>
+            <div class="activity-canvas-wrap hidden" id="admin-activity-chart-wrap">
+              <canvas id="admin-activity-chart" aria-label="7-day voting activity chart" role="img"></canvas>
+            </div>
+            <div class="empty-state" id="admin-activity-empty"><p>No voting activity recorded yet.</p></div>
+          </section>
+
+          <aside class="card quick-actions" aria-label="Needs attention">
+            <h2>Needs attention</h2>
+            <div id="admin-attention-list"></div>
+          </aside>
+        </div>
+
+        <!-- Active Election Summary Row -->
+        <div class="card admin-election-row" id="admin-active-election-row"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../../scripts/data.js"></script>
+  <script src="../../scripts/ui.js"></script>
+  <script src="../../scripts/charts.js"></script>
+  <script src="../../scripts/admin.js"></script>
+</body>
+</html>

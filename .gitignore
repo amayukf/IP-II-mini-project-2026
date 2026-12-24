@@ -1,0 +1,11 @@
+# Uploaded candidate photographs (runtime user uploads)
+assets/img/uploads/*
+!assets/img/uploads/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

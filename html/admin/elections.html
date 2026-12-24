@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Elections — SecureVote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles/variables.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="../../styles/layout.css">
+  <link rel="stylesheet" href="../../styles/pages.css">
+</head>
+<body data-page="admin-elections" data-portal="admin" data-base="../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- SHARED ADMIN SIDEBAR (Phase 2: include '../../includes/admin_sidebar.php') -->
+    <aside class="sidebar" id="app-sidebar" aria-label="Admin navigation">
+      <div class="sidebar-head">
+        <a href="dashboard.html" class="logo">
+          <span class="logo-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"></path>
+              <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+            </svg>
+          </span>
+          <span>SecureVote</span>
+        </a>
+        <button type="button" class="mobile-close" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="role-label">ADMIN PORTAL</div>
+
+      <nav class="side-nav">
+        <a href="dashboard.html" data-nav="admin-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 9-8 9 8"></path>
+            <path d="M5 10v11h14V10M9 21v-7h6v7"></path>
+          </svg>
+          <span>Overview</span>
+        </a>
+        <a href="elections.html" data-nav="admin-elections">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 10h18"></path>
+          </svg>
+          <span>Elections</span>
+        </a>
+        <a href="candidates.html" data-nav="admin-candidates">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M17 11a4 4 0 0 1 0-8M22 20v-2a4 4 0 0 0-3-3.7"></path>
+          </svg>
+          <span>Positions &amp; candidates</span>
+        </a>
+        <a href="announcements.html" data-nav="admin-announcements">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 16-6v14L3 13z"></path>
+            <path d="m7 14 1 6h4l-1-7"></path>
+          </svg>
+          <span>Announcements</span>
+        </a>
+        <a href="reports.html" data-nav="admin-reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h8l4 4v14H6z"></path>
+            <path d="M14 3v5h5M9 13h6M9 17h6"></path>
+          </svg>
+          <span>Reports &amp; audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="avatar" data-user-initials>AD</div>
+        <div>
+          <strong data-user-name>Administrator</strong>
+          <span data-user-sub>Election officer</span>
+        </div>
+        <button type="button" class="logout-btn" data-logout-btn title="Log out" aria-label="Log out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 5H5v14h5M13 8l4 4-4 4M17 12H9"></path>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <div class="main-area">
+      <!-- SHARED TOPBAR (Phase 2: include '../../includes/topbar.php') -->
+      <header class="topbar">
+        <button type="button" class="menu-button" id="sidebar-open-btn" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+        <div class="topbar-spacer"></div>
+        <button type="button" class="icon-button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-button" id="topbar-notify-btn" title="Notifications" aria-label="View notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 16-6v14L3 13z"></path>
+            <path d="m7 14 1 6h4l-1-7"></path>
+          </svg>
+        </button>
+        <div class="top-avatar" data-user-initials>AD</div>
+      </header>
+
+      <main id="main-content" class="page">
+        <div class="page-heading">
+          <div>
+            <h1>Elections</h1>
+            <p>Create, schedule, and manage university elections.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="create-election-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Create election
+          </button>
+        </div>
+
+        <div class="table-tools">
+          <div class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+            <label for="elections-search-input" class="sr-only">Search elections</label>
+            <input id="elections-search-input" name="search" type="search" placeholder="Search elections">
+          </div>
+
+          <div class="field">
+            <label for="elections-status-filter" class="sr-only">Filter by status</label>
+            <div class="select-wrap">
+              <select id="elections-status-filter" name="statusFilter">
+                <option value="All">All statuses</option>
+                <option value="Open">Open</option>
+                <option value="Upcoming">Upcoming</option>
+                <option value="Closed">Closed</option>
+              </select>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Election</th>
+                <th>Voting period</th>
+                <th>Status</th>
+                <th>Votes</th>
+                <th>Turnout</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-elections-tbody"></tbody>
+          </table>
+          <div class="empty-state hidden" id="elections-empty-state">
+            <h3>No matching elections</h3>
+            <p>Try adjusting your search or create a new campus election.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Election Modal -->
+  <div class="modal-backdrop" id="election-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="election-modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="election-modal-title">Create election</h2>
+          <p>Set the election details and voting period.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Phase 2 PHP: add action="../../admin/save_election.php" method="POST" -->
+      <form id="election-modal-form" name="electionForm" action="#" method="POST">
+        <div class="modal-body">
+          <div class="field">
+            <label for="elec-title-input">Election name</label>
+            <div class="input-wrap">
+              <input id="elec-title-input" name="title" type="text" placeholder="Enter election name" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="elec-desc-input">Description</label>
+            <textarea id="elec-desc-input" name="description" class="input" placeholder="Short summary shown to voters"></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="elec-type-input">Election type</label>
+              <div class="select-wrap">
+                <select id="elec-type-input" name="type">
+                  <option value="Campus-wide">Campus-wide</option>
+                  <option value="Faculty election">Faculty election</option>
+                </select>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="elec-status-input">Status</label>
+              <div class="select-wrap">
+                <select id="elec-status-input" name="status">
+                  <option value="Open">Open</option>
+                  <option value="Upcoming">Upcoming</option>
+                  <option value="Closed">Closed</option>
+                </select>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="elec-start-input">Starts</label>
+              <div class="input-wrap">
+                <input id="elec-start-input" name="startsAt" type="date">
+              </div>
+            </div>
+            <div class="field">
+              <label for="elec-end-input">Ends</label>
+              <div class="input-wrap">
+                <input id="elec-end-input" name="endsAt" type="date">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="elec-eligible-input">Eligible voters</label>
+            <div class="input-wrap">
+              <input id="elec-eligible-input" name="eligibleVoters" type="number" min="1" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Eligible departments</span>
+            <div class="dept-checklist" id="elec-depts-checklist">
+              <label><input type="checkbox" name="allowedDepartments" value="All" checked> All departments (Campus-wide)</label>
+              <label><input type="checkbox" name="allowedDepartments" value="Computer Science"> Computer Science</label>
+              <label><input type="checkbox" name="allowedDepartments" value="Information Technology"> Information Technology</label>
+              <label><input type="checkbox" name="allowedDepartments" value="Civil Engineering"> Civil Engineering</label>
+              <label><input type="checkbox" name="allowedDepartments" value="Mechanical Engineering"> Mechanical Engineering</label>
+              <label><input type="checkbox" name="allowedDepartments" value="Architecture"> Architecture</label>
+              <label><input type="checkbox" name="allowedDepartments" value="Economics"> Economics</label>
+              <label><input type="checkbox" name="allowedDepartments" value="Management"> Management</label>
+              <label><input type="checkbox" name="allowedDepartments" value="Accounting"> Accounting</label>
+              <label><input type="checkbox" name="allowedDepartments" value="Agribusiness"> Agribusiness</label>
+            </div>
+          </div>
+
+          <div class="result-setting">
+            <div>
+              <strong>Show results</strong>
+              <span>Choose when voters can see election results.</span>
+            </div>
+            <label><input type="radio" name="resultsVisibility" value="live" checked> Live</label>
+            <label><input type="radio" name="resultsVisibility" value="after"> After election closes</label>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="election-submit-btn">Create election</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../scripts/data.js"></script>
+  <script src="../../scripts/ui.js"></script>
+  <script src="../../scripts/admin.js"></script>
+</body>
+</html>
