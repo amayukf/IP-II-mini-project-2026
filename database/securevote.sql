@@ -1,4 +1,4 @@
--- SecureVote Database Schema (Phase 2)
+ -- SecureVote Database Schema (Phase 2)
 
 -- Database setup
 CREATE DATABASE IF NOT EXISTS `securevote` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
