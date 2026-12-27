@@ -1,8 +1,11 @@
 -- SecureVote Database Schema (Phase 2)
+
+-- Database setup
 CREATE DATABASE IF NOT EXISTS `securevote` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `securevote`;
 SET FOREIGN_KEY_CHECKS = 0;
 
+-- Platform announcements and their author
 CREATE TABLE IF NOT EXISTS `announcements` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `title` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -17,6 +20,7 @@ CREATE TABLE IF NOT EXISTS `announcements` (
   CONSTRAINT `fk_announcements_author` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Administrative and security audit trail
 CREATE TABLE IF NOT EXISTS `audit_logs` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `actor_user_id` int unsigned DEFAULT NULL,
@@ -30,6 +34,7 @@ CREATE TABLE IF NOT EXISTS `audit_logs` (
   CONSTRAINT `fk_audit_logs_actor` FOREIGN KEY (`actor_user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Candidate applications submitted for election positions
 CREATE TABLE IF NOT EXISTS `candidate_applications` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `applicant_user_id` int unsigned NOT NULL,
@@ -52,6 +57,7 @@ CREATE TABLE IF NOT EXISTS `candidate_applications` (
   CONSTRAINT `fk_applications_user` FOREIGN KEY (`applicant_user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Approved candidates available to receive votes
 CREATE TABLE IF NOT EXISTS `candidates` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `position_id` int unsigned NOT NULL,
@@ -72,6 +78,7 @@ CREATE TABLE IF NOT EXISTS `candidates` (
   CONSTRAINT `fk_candidates_position` FOREIGN KEY (`position_id`) REFERENCES `positions` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Departments eligible for a specific election
 CREATE TABLE IF NOT EXISTS `election_departments` (
   `election_id` int unsigned NOT NULL,
   `department_name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -79,6 +86,7 @@ CREATE TABLE IF NOT EXISTS `election_departments` (
   CONSTRAINT `fk_election_departments_election` FOREIGN KEY (`election_id`) REFERENCES `elections` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Elections and their status and result settings
 CREATE TABLE IF NOT EXISTS `elections` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `title` varchar(180) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -94,6 +102,7 @@ CREATE TABLE IF NOT EXISTS `elections` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Positions or offices included in an election
 CREATE TABLE IF NOT EXISTS `positions` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `election_id` int unsigned NOT NULL,
@@ -108,6 +117,7 @@ CREATE TABLE IF NOT EXISTS `positions` (
   CONSTRAINT `fk_positions_election` FOREIGN KEY (`election_id`) REFERENCES `elections` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Anonymous receipt codes issued after voting
 CREATE TABLE IF NOT EXISTS `receipts` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `election_id` int unsigned NOT NULL,
@@ -119,6 +129,7 @@ CREATE TABLE IF NOT EXISTS `receipts` (
   CONSTRAINT `fk_receipts_election` FOREIGN KEY (`election_id`) REFERENCES `elections` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Voters and administrators registered in the system
 CREATE TABLE IF NOT EXISTS `users` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `full_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -134,6 +145,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   UNIQUE KEY `uq_users_email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Tracks whether a user has participated for a position
 CREATE TABLE IF NOT EXISTS `voter_participation` (
   `user_id` int unsigned NOT NULL,
   `position_id` int unsigned NOT NULL,
@@ -144,6 +156,7 @@ CREATE TABLE IF NOT EXISTS `voter_participation` (
   CONSTRAINT `fk_participation_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Individual vote records linked to candidates
 CREATE TABLE IF NOT EXISTS `votes` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `candidate_id` int unsigned NOT NULL,
@@ -153,4 +166,5 @@ CREATE TABLE IF NOT EXISTS `votes` (
   CONSTRAINT `fk_votes_candidate` FOREIGN KEY (`candidate_id`) REFERENCES `candidates` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Restore foreign-key enforcement after schema creation
 SET FOREIGN_KEY_CHECKS = 1;
