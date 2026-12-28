@@ -1,1 +1,2 @@
 # Keeps the runtime uploads directory tracked while ignoring uploaded image files.
+# Git does not track empty directories, so this placeholder keeps the uploads folder in the repository.
