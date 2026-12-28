@@ -1,6 +1,8 @@
 <?php
+// Load the shared session configuration before defining the API helpers.
 require_once __DIR__ . "/session.php";
 
+// Send a JSON response, set the HTTP status, and stop script execution.
 function secureVoteJsonResponse(array $payload, int $status = 200): void
 {
     http_response_code($status);
@@ -10,6 +12,7 @@ function secureVoteJsonResponse(array $payload, int $status = 200): void
     exit;
 }
 
+// Require the specified HTTP method and return 405 Method Not Allowed otherwise.
 function secureVoteRequireMethod(string $method): void
 {
     if (($_SERVER["REQUEST_METHOD"] ?? "") !== $method) {
@@ -18,6 +21,7 @@ function secureVoteRequireMethod(string $method): void
     }
 }
 
+// Require an authenticated user and optionally restrict access to allowed roles.
 function secureVoteRequireUser(array $roles = []): array
 {
     $user = $_SESSION["user"] ?? null;
@@ -30,6 +34,7 @@ function secureVoteRequireUser(array $roles = []): array
     return $user;
 }
 
+// Read and validate a JSON request body with a maximum size of 5 MB.
 function secureVoteReadJsonBody(): array
 {
     $length = (int) ($_SERVER["CONTENT_LENGTH"] ?? 0);
@@ -53,6 +58,7 @@ function secureVoteReadJsonBody(): array
     return $payload;
 }
 
+// Reject cross-origin requests unless the request origin matches the current host.
 function secureVoteRequireSameOrigin(): void
 {
     $origin = $_SERVER["HTTP_ORIGIN"] ?? "";
@@ -65,6 +71,7 @@ function secureVoteRequireSameOrigin(): void
     }
 }
 
+// Record a user action and its details in the audit log.
 function secureVoteWriteAudit(
     mysqli $conn,
     int $actorUserId,
